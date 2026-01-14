@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+
+<VBox alignment="TOP_CENTER" spacing="16"
+      style="-fx-background-color: linear-gradient(to bottom right, #56ab2f, #a8e063);"
+      prefHeight="650.0" prefWidth="900.0"
+      xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="fmsprojectmohid.StandardHomeController">
+
+    <padding>
+        <Insets top="22" right="28" bottom="22" left="28"/>
+    </padding>
+
+    <children>
+
+        <!-- TOP BAR -->
+        <HBox alignment="CENTER_LEFT" prefWidth="840" spacing="12"
+              style="-fx-padding: 0 6 0 6;">
+            <Label fx:id="welcomeLabel"
+                   text="Welcome, User"
+                   style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <MenuButton prefHeight="34.0"
+                        style="-fx-background-color: rgba(45,87,44,0.92);
+                               -fx-background-radius: 14;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-padding: 6 14 6 14;"
+                        textFill="white"
+                        text="Account ⚙️">
+                <items>
+                    <MenuItem onAction="#goToUpdatePass" text="Update Password"/>
+                    <MenuItem onAction="#goToDeleteUser" text="Delete Account"/>
+                    <MenuItem onAction="#handleLogout" text="Logout"/>
+                </items>
+            </MenuButton>
+        </HBox>
+
+        <!-- PRIMARY ACTION -->
+        <Button fx:id="createFileBtn"
+                onAction="#goToCreateFile"
+                text="+ Create New File"
+                style="-fx-background-color: white;
+                       -fx-text-fill: #2d572c;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 18;
+                       -fx-padding: 10 28 10 28;"/>
+
+        <!-- CENTERED SECTION TITLE -->
+        <HBox alignment="CENTER" prefWidth="840" style="-fx-padding: 6 0 2 0;">
+            <Label text="Your Files"
+                   style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+        </HBox>
+
+        <!-- CARD CONTAINER -->
+        <StackPane prefWidth="840" prefHeight="470"
+                   style="-fx-background-color: rgba(255,255,255,0.92);
+                          -fx-background-radius: 18;
+                          -fx-border-radius: 18;
+                          -fx-border-color: rgba(45,87,44,0.22);
+                          -fx-border-width: 1;">
+            <effect>
+                <DropShadow radius="18" offsetY="8" spread="0.12">
+                </DropShadow>
+            </effect>
+
+            <padding>
+                <Insets top="16" right="16" bottom="16" left="16"/>
+            </padding>
+
+            <children>
+                <TabPane prefHeight="430" prefWidth="808"
+                         style="-fx-background-radius: 14; -fx-border-radius: 14;">
+                    <tabs>
+
+                        <Tab text="My Files">
+                            <content>
+                                <TableView fx:id="filesTable" prefHeight="400" prefWidth="800"
+                                           style="-fx-background-radius: 14;
+                                                  -fx-border-radius: 14;
+                                                  -fx-border-color: rgba(45,87,44,0.18);
+                                                  -fx-border-width: 1;">
+                                    <columns>
+                                        <TableColumn fx:id="fileNameCol" prefWidth="230" text="File Name"/>
+                                        <TableColumn fx:id="modifiedByCol" prefWidth="180" text="Last Modified By"/>
+                                        <TableColumn fx:id="modifiedOnCol" prefWidth="190" text="Last Modified On"/>
+                                        <TableColumn fx:id="actionCol" prefWidth="220" text="Action"/>
+                                    </columns>
+                                </TableView>
+                            </content>
+                        </Tab>
+
+                        <Tab text="Shared With Me">
+                            <content>
+                                <TableView fx:id="sharedTable" prefHeight="400" prefWidth="700"
+                                           style="-fx-background-radius: 14;
+                                                  -fx-border-radius: 14;
+                                                  -fx-border-color: rgba(45,87,44,0.18);
+                                                  -fx-border-width: 1;">
+                                    <columns>
+                                        <TableColumn fx:id="sharedFileNameCol" prefWidth="220" text="File"/>
+                                        <TableColumn fx:id="sharedOwnerCol" prefWidth="180" text="Owner"/>
+                                        <TableColumn fx:id="sharedPermCol" prefWidth="130" text="Permission"/>
+                                        <TableColumn fx:id="sharedUpdatedCol" prefWidth="190" text="Updated On"/>
+                                        <TableColumn fx:id="sharedActionCol" prefWidth="110" text="Action"/>
+                                    </columns>
+                                </TableView>
+                            </content>
+                        </Tab>
+
+                    </tabs>
+                </TabPane>
+            </children>
+        </StackPane>
+
+    </children>
+</VBox>

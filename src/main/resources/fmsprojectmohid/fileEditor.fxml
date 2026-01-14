@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/22"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="fmsprojectmohid.FileEditorController"
+      alignment="TOP_CENTER"
+      spacing="12"
+      prefWidth="900" prefHeight="700"
+      style="-fx-background-color: linear-gradient(to bottom right, #56ab2f, #a8e063);">
+
+    <padding>
+        <Insets top="18" right="18" bottom="18" left="18"/>
+    </padding>
+
+    <Label fx:id="fileNameLabel" text="File Name" style="-fx-font-size:20; -fx-text-fill: white; -fx-font-weight:bold;"/>
+
+    <Label fx:id="metaLabel" text="Last modified by X on Y" style="-fx-text-fill: white;"/>
+
+    <TextArea fx:id="contentArea" prefHeight="520" prefWidth="840"
+              style="-fx-background-radius: 10; -fx-padding: 10;" wrapText="true"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <children>
+            <Button fx:id="saveButton" text="Save" onAction="#handleSave"
+                    style="-fx-background-color: #2d572c; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 8 25;"/>
+            <Button fx:id="backBtn" text="Back" onAction="#handleBack"
+                    style="-fx-background-color: #666; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 8 25;"/>
+        </children>
+    </HBox>
+</VBox>
+ 

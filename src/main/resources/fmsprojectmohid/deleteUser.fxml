@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/22"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="fmsprojectmohid.DeleteUserController"
+      alignment="CENTER"
+      spacing="20"
+      style="-fx-background-color: linear-gradient(to bottom right, #56ab2f, #a8e063);"
+      prefHeight="400" prefWidth="600">
+
+    <children>
+        <Label text="Delete Account ❌"
+               style="-fx-text-fill: white; -fx-font-size: 28; -fx-font-weight: bold;"/>
+
+        <VBox alignment="CENTER" spacing="15"
+              style="-fx-background-color: white; -fx-background-radius: 20; -fx-padding: 40;">
+            <children>
+                <Label text="Enter Password to Delete"
+                       style="-fx-text-fill: #2d572c; -fx-font-size: 16;"/>
+
+                <PasswordField fx:id="confirmPassField"
+                               promptText="Password"
+                               style="-fx-background-radius: 10; -fx-padding: 10; -fx-border-color: #ccc; -fx-border-radius: 10;"/>
+
+                <Button fx:id="deleteBtn"
+                        text="Delete Account"
+                        onAction="#handleDeleteAccount"
+                        style="-fx-background-color: #2d572c; -fx-text-fill: white; -fx-background-radius: 15; -fx-padding: 8 25 8 25;">
+                    <effect>
+                        <DropShadow color="#2d572c" radius="6" spread="0.2"/>
+                    </effect>
+                </Button>
+                
+                
+                <Label fx:id="statusLabel"
+                       text=""
+                       style="-fx-text-fill: #2d572c; -fx-font-weight: bold;" />
+
+                <Button fx:id="cancelBtn"
+                        text="Cancel"
+                        onAction="#goBack"
+                        style="-fx-background-color: transparent; -fx-text-fill: #2d572c; -fx-underline: true;"/>
+            </children>
+        </VBox>
+    </children>
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+</VBox>
+ 

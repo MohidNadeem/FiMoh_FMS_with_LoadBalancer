@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="8" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="fmsprojectmohid.TerminalController"
+      prefWidth="800" prefHeight="500">
+
+    <Label text="Local Terminal (R17)" />
+
+    <TextArea fx:id="outputArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
+
+    <HBox spacing="8">
+        <TextField fx:id="commandField" promptText="Type command and press Enter..." HBox.hgrow="ALWAYS"/>
+        <Button text="Run" onAction="#onRunClicked"/>
+    </HBox>
+    
+    <VBox spacing="8">
+
+    <!-- Row 1: Mode + Remote Host -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Mode:" prefWidth="90"/>
+        <ComboBox fx:id="modeBox" prefWidth="220"/>
+
+        <Label text="Remote Host:" prefWidth="110"/>
+        <ComboBox fx:id="remoteHostBox" prefWidth="220"/>
+    </HBox>
+
+    <!-- Row 2: Port + User -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Port:" prefWidth="90"/>
+        <TextField fx:id="remotePortField" prefWidth="220"/>
+
+        <Label text="User:" prefWidth="110"/>
+        <TextField fx:id="remoteUserField" prefWidth="220"/>
+    </HBox>
+
+    </VBox>
+    
+    <VBox alignment="CENTER_RIGHT" spacing="10">
+            <Button text="Back"
+                    onAction="#goBack"
+                    style="-fx-background-color: transparent; -fx-text-fill: black; -fx-underline: true;"/>
+    </VBox>
+
+</VBox>
+ 
