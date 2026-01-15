@@ -27,7 +27,7 @@ public class AdminHomeController {
     private TableColumn<User, Void> actionCol;
 
     @FXML
-    private Button logoutBtn, terminalBtn;
+    private Button logoutBtn, terminalBtn, logBtn;
 
     private final AppService app = AppService.getInstance();
 
@@ -130,8 +130,23 @@ public class AdminHomeController {
             e.printStackTrace();
         }
     }
+    
+    @FXML
+    private void goToLogs(ActionEvent event) {
+        try {
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("logScreen.fxml"));
+            Scene scene = new Scene(loader.load());
 
+            LogScreenController c = loader.getController();
+            c.setCurrentUser(currentUser);
 
+            stage.setScene(scene);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
     @FXML
     public void handleLogout(ActionEvent event) {

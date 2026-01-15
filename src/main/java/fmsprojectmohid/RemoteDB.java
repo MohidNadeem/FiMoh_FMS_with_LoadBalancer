@@ -78,6 +78,20 @@ public class RemoteDB {
         } catch (SQLException ignored) {}
         return null;
     }
+    
+    public Set<String> listAllUsernames(){
+        Set<String> users = new LinkedHashSet<>();
+        String sql = "SELECT username FROM " + T_USERS + " ORDER BY username ASC";
+        try (Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+            while (rs.next()) {
+                users.add(rs.getString("username"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return users;
+    }
 
     public String getUserPasswordHashById(long userId) throws SQLException {
         if (!isOnline()) return null;
@@ -1008,6 +1022,69 @@ public class RemoteDB {
             e.printStackTrace();
             return false;
         }
+    }
+
+    public List<AuditLogRow> queryEventLogs(String fromTs, String toTs, String actorUsernameOrNull) {
+        List<AuditLogRow> out = new ArrayList<>();
+        if (!isOnline()) return out;
+
+        StringBuilder sql = new StringBuilder(
+                "SELECT id, local_ts, remote_ts, level, actor_username, event_type, entity_type, entity_id, details, meta_json " +
+                "FROM " + T_LOGS + " WHERE 1=1 "
+        );
+
+        List<Object> params = new ArrayList<>();
+
+        if (fromTs != null && !fromTs.isBlank()) {
+            sql.append(" AND local_ts >= ? ");
+            params.add(fromTs);
+        }
+        if (toTs != null && !toTs.isBlank()) {
+            sql.append(" AND local_ts <= ? ");
+            params.add(toTs);
+        }
+        if (actorUsernameOrNull != null && !actorUsernameOrNull.isBlank()) {
+            sql.append(" AND actor_username = ? ");
+            params.add(actorUsernameOrNull.trim());
+        }
+
+        sql.append(" ORDER BY id DESC LIMIT 5000");
+
+        try (PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) {
+                Object p = params.get(i);
+                ps.setObject(i + 1, p);
+            }
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    long id = rs.getLong("id");
+                    String localTsV = rs.getString("local_ts");
+                    String remoteTsV = rs.getString("remote_ts");
+                    String level = rs.getString("level");
+                    String actor = rs.getString("actor_username");
+                    String eventType = rs.getString("event_type");
+                    String entityType = rs.getString("entity_type");
+
+                    Long entityId = null;
+                    long eid = rs.getLong("entity_id");
+                    if (!rs.wasNull()) entityId = eid;
+
+                    String details = rs.getString("details");
+                    String metaJson = rs.getString("meta_json");
+
+                    out.add(new AuditLogRow(
+                            id, localTsV, remoteTsV, level, actor, eventType, entityType,
+                            entityId, details, metaJson, "REMOTE"
+                    ));
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return out;
     }
 
 }

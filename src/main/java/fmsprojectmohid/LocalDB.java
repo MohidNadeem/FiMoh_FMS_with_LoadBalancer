@@ -191,6 +191,21 @@ public class LocalDB {
             return false;
         }
     }
+    
+    
+    public Set<String> listAllUsernames(){
+        Set<String> users = new LinkedHashSet<>();
+        String sql = "SELECT username FROM local_users ORDER BY username ASC";
+        try (Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+            while (rs.next()) {
+                users.add(rs.getString("username"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return users;
+    }
 
     // ===================== USER SYNC HELPERS =====================
 
@@ -776,6 +791,79 @@ public class LocalDB {
             e.printStackTrace();
         }
     }
+    
+    public List<AuditLogRow> queryLocalEventLogs(String fromTs, String toTs, String actorUsernameOrNull) {
+        List<AuditLogRow> out = new ArrayList<>();
+
+        StringBuilder sql = new StringBuilder(
+                "SELECT id, level, actor_username, event_type, entity_type, entity_remote_id, entity_local_id, details, meta_json " +
+                "FROM local_event_queue WHERE 1=1 "
+        );
+
+        List<Object> params = new ArrayList<>();
+
+        if (fromTs != null && !fromTs.isBlank()) { sql.append(" AND ts >= ? "); params.add(fromTs); }
+        if (toTs != null && !toTs.isBlank()) { sql.append(" AND ts <= ? "); params.add(toTs); }
+
+
+        if (actorUsernameOrNull != null && !actorUsernameOrNull.isBlank()) {
+            sql.append(" AND actor_username = ? ");
+            params.add(actorUsernameOrNull.trim());
+        }
+
+        sql.append(" ORDER BY id DESC LIMIT 5000");
+
+        try (PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) ps.setObject(i + 1, params.get(i));
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    long id = rs.getLong("id");
+                    String level = rs.getString("level");
+                    String actor = rs.getString("actor_username");
+                    String eventType = rs.getString("event_type");
+                    String entityType = rs.getString("entity_type");
+
+                    // Prefer remote id if present, else local id (for display)
+                    Long entityId = null;
+
+                    long er = rs.getLong("entity_remote_id");
+                    if (!rs.wasNull()) entityId = er;
+
+                    if (entityId == null) {
+                        long el = rs.getLong("entity_local_id");
+                        if (!rs.wasNull()) entityId = el;
+                    }
+
+                    String details = rs.getString("details");
+                    String metaJson = rs.getString("meta_json");
+                    String localTsV = rs.getString("ts"); 
+                    
+
+                    out.add(new AuditLogRow(
+                            id,
+                            localTsV,      // localTs
+                            null,          // remoteTs not available offline
+                            level,
+                            actor,
+                            eventType,
+                            entityType,
+                            entityId,
+                            details,
+                            metaJson,
+                            "LOCAL"
+                    ));
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return out;
+    }
+
+
 
     /* ===================== HASH ===================== */
 
