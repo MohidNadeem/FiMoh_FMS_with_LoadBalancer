@@ -1,6 +1,6 @@
-# 📁 FiMoh FMS - Distributed File Management System (FMS)
+# 📁 FiMoh FMS - Distributed File Management System
 
-A **distributed, secure, and scalable File Management System** built using **Java**, **JavaFX**, **SQLite/MySQL**, and **Docker Compose**, featuring **file partitioning**, **file aggregation**, **load balancing**, and **host auto-scaling** via MQTT.
+A **distributed and scalable File Management System** built using **Java**, **JavaFX**, **SQLite/MySQL**, and **Docker Compose**, featuring **file partitioning**, **file aggregation**, **load balancing**, and **host auto-scaling** via MQTT.
 
 ---
 
@@ -54,5 +54,18 @@ A **distributed, secure, and scalable File Management System** built using **Jav
 | Concurrency | Java Executor Services |
 | Deployment | Docker & Docker Compose |
 | Build Tool | Maven |
+
+---
+
+## Snapshots
+
+Just adding a few
+
+<img width="550" height="500" alt="06 - Standard User Login" src="https://github.com/user-attachments/assets/7bfd5a74-371b-407f-a810-87489772d956" />
+<img width="550" height="500" alt="07 - Standard Home" src="https://github.com/user-attachments/assets/94ed721f-e590-49cf-8dcd-0817ee54a123" />
+<img width="550" height="500" alt="08 - View Shared File" src="https://github.com/user-attachments/assets/f23775ad-b980-43b0-b6be-6cdfb078665e" />
+
+
+
 
 ---
