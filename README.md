@@ -6,16 +6,16 @@ A **distributed and scalable File Management System** built using **Java**, **Ja
 
 ## Features
 
-- 📦 **File Partitioning & Aggregation**
+- 📦 **File Partitioning & Aggregation (Code Available in the other repo named "FiMoh_FMS_Aggregator")** 
   - Large files are split into chunks
   - Chunks distributed across multiple File Servers
   - Files reconstructed transparently on access
 
-- ⚖️ **Load Balancer**
+- ⚖️ **Load Balancer (Code Available in the other repo named "FiMoh_FMS_Load_Balancer")**
   - Distributes client requests across servers
   - Prevents overload on a single File Server
 
-- 📡 **Host Manager**
+- 📡 **Host Manager (Code Available in the other repo named "FiMoh_FMS_Host_Manager")**
   - Tracks active File Servers
   - Publishes health status
   - Supports dynamic scaling
